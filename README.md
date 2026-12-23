@@ -18,6 +18,7 @@ The dashboard is designed to support project monitoring and management through d
 - Provide detailed project-level information.
 
 ## Dashboard Pages
+https://drive.google.com/file/d/1HZebHeAU_uW-CjU1YjNReBKKXoGJIJ2B/view?usp=sharing 
 
 ### 1. Executive Dashboard
 Provides an overview of project performance, including budget, actual costs, cost variance, and project progress.
