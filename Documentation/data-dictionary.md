@@ -2,37 +2,66 @@
 
 ## Overview
 
-This document describes the structure, fields, and definitions of the datasets used in the Project Performance Dashboard.
+This document describes the data model used in the Project Performance Dashboard.
 
-## Data Sources
+The Power BI data model consists of three main tables: Project Master, Time Progress, and Cost Detail. Each table serves a different analytical purpose in monitoring project performance.
 
-The project uses project-related data, including:
+## 1. Project Master
 
-- Bill of Quantities (BOQ)
-- Project Schedule (Gantt Chart)
+Stores the main information and attributes of each project.
 
-## Dataset Description
+| Field | Description |
+|---|---|
+| Departemen | Department responsible for the project. |
+| Estimasi Durasi (hari) | Planned project duration in days. |
+| Jenis Proyek | Project classification. |
+| Lokasi Pabrik | Factory location associated with the project. |
+| Nama Proyek | Project name. |
+| Project ID | Unique project identifier. |
+| Status Proyek | Current project status. |
+| Tanggal Mulai Aktual | Actual project start date. |
+| Tanggal Mulai Rencana | Planned project start date. |
+| Tanggal Selesai Aktual | Actual project completion date. |
+| Tanggal Selesai Rencana | Planned project completion date. |
 
-### 1. Bill of Quantities (BOQ)
+## 2. Time Progress
 
-Contains project cost and quantity information.
+Stores project progress and schedule-related information over time.
 
-The documentation covers:
-- Original column name
-- Field description
-- Data type
-- Unit of measurement, where applicable
+| Field | Description |
+|---|---|
+| Alasan Delay | Recorded reason for project delay. |
+| Durasi Aktual (hari) | Actual duration recorded. |
+| Estimasi Durasi (hari) | Estimated duration. |
+| Periode | Reporting period. |
+| Progress (%) | Recorded project progress percentage. |
+| Project ID | Project identifier used to connect with Project Master. |
+| Time ID | Time progress record identifier. |
 
-### 2. Project Schedule (Gantt Chart)
+## 3. Cost Detail
 
-Contains project activity and scheduling information.
+Stores project cost information and cost records.
 
-The documentation covers:
-- Original column name
-- Field description
-- Data type
-- Date or duration unit, where applicable
+| Field | Description |
+|---|---|
+| Biaya Aktual (Rp) | Actual recorded project cost. |
+| Cost ID | Cost record identifier. |
+| Estimasi Biaya (Rp) | Estimated project cost. |
+| Kategori Biaya | Project cost category. |
+| Periode Pencatatan | Cost recording period. |
+| Project ID | Project identifier used to connect with Project Master. |
 
-## Notes
+## 4. Data Model Relationships
 
-Field definitions will follow the original source documents. No additional fields or values will be assumed without supporting data.
+The model uses Project Master as the central project information table.
+
+- Project Master (1) to Time Progress (*).
+- Project Master (1) to Cost Detail (*).
+
+The relationships use Project ID as the connecting field.
+
+## 5. Notes
+
+- Field descriptions are based on the available Power BI data model.
+- Calculated measures are documented separately in the business rules.
+- Data types and additional field definitions can be expanded based on the underlying source data.
