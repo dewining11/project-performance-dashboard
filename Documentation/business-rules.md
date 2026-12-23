@@ -2,50 +2,116 @@
 
 ## Overview
 
-This document defines the business logic and calculation rules used in the Project Performance Dashboard.
+This document describes the business rules and calculation logic used in the Project Performance Dashboard.
 
-The rules are intended to ensure consistency in cost analysis, schedule monitoring, and project performance reporting.
+The dashboard focuses on three main analytical areas:
 
-## 1. Cost Analysis
+- Project performance monitoring.
+- Project cost analysis.
+- Project schedule and risk monitoring.
 
-Cost-related calculations will be based on the available BOQ data.
+## 1. Project Performance
 
-Potential analytical indicators include:
+Project performance is monitored using project information stored in the Project Master table.
 
-- Total Estimated Cost
-- Cost Distribution
-- Cost by Project Activity
-- Cost by Work Category
+Key indicators include:
 
-The calculation methods will follow the actual BOQ structure and available cost fields.
+- **Total Proyek:** Counts the projects recorded in the Project Master table.
+- **Status Proyek:** Describes the current status of each project.
+- **Jumlah Tepat Waktu & Sesuai Anggaran:** Measures projects meeting both schedule and budget performance criteria.
+- **Tingkat Tepat Waktu & Sesuai Anggaran:** Represents the percentage of projects meeting both criteria.
 
-## 2. Schedule Analysis
+## 2. Cost Analysis
 
-Schedule-related analysis will be based on the project Gantt Chart.
+Cost analysis compares estimated project costs with actual recorded costs.
 
-Potential analytical indicators include:
+### Total Estimasi Biaya
 
-- Planned Project Duration
-- Activity Duration
-- Project Start and End Dates
-- Activity Distribution by Schedule
+Represents the total estimated cost recorded in Cost Detail.
 
-## 3. Project Performance
+### Total Biaya Aktual
 
-Project performance indicators will only be calculated when the required source information is available.
+Represents the total actual cost recorded in Cost Detail.
 
-Planned and actual performance must be distinguished clearly.
+### Cost Variance
 
-## 4. Data Limitations
+Measures the difference between actual cost and estimated cost.
 
-- Actual expenditure will not be assumed from estimated BOQ costs.
-- Actual progress will not be assumed from planned schedule information.
-- Delays will only be calculated when sufficient actual schedule information is available.
-- Risk levels will not be assigned without documented risk criteria.
+Proposed calculation:
+
+`Cost Variance = Actual Cost - Estimated Cost`
+
+Interpretation:
+- Positive: Actual cost exceeds estimated cost.
+- Negative: Actual cost is below estimated cost.
+- Zero: Actual cost equals estimated cost.
+
+### % Cost Overrun
+
+Measures the percentage difference between actual and estimated costs.
+
+Proposed calculation:
+
+`% Cost Overrun = (Cost Variance / Estimated Cost) × 100`
+
+A positive result indicates a cost overrun, while a negative result indicates spending below the estimate.
+
+## 3. Schedule Analysis
+
+Schedule performance compares estimated project duration with actual project duration.
+
+### Estimasi Durasi
+
+Represents the planned project duration in days.
+
+### Durasi Aktual
+
+Represents the actual recorded project duration in days.
+
+### Schedule Variance
+
+Measures the difference between actual and estimated duration.
+
+Proposed calculation:
+
+`Schedule Variance = Actual Duration - Estimated Duration`
+
+Interpretation:
+- Positive: Project duration exceeds the estimate.
+- Negative: Project duration is shorter than the estimate.
+- Zero: Actual duration matches the estimate.
+
+### Keterlambatan Waktu
+
+Measures the difference between actual and estimated project duration when the actual duration exceeds the estimate.
+
+### Keterlambatan Waktu %
+
+Represents the delay relative to the estimated duration.
+
+## 4. Risk Analysis
+
+Risk-related indicators support the identification and monitoring of project performance risks.
+
+Key indicators include:
+
+- Alasan Delay
+- Skor Risiko
+- Tingkat Tepat Waktu & Sesuai Anggaran
+
+Risk scores and performance classifications follow the calculation logic implemented in the Power BI model.
 
 ## 5. Reporting Principles
 
-- All calculations must be traceable to source data.
-- Units and date formats must remain consistent.
-- Missing information must not be treated as zero without justification.
-- Dashboard indicators must reflect the actual information available in the source datasets.
+- Cost calculations are based on records available in Cost Detail.
+- Schedule calculations are based on records available in Time Progress and Project Master.
+- Project-level analysis uses Project ID relationships.
+- Cost and schedule performance should be evaluated separately.
+- Missing values should not automatically be interpreted as zero.
+- Calculated indicators must follow their implemented DAX definitions.
+
+## 6. Documentation Notes
+
+The formulas described as proposed calculations must be verified against the actual DAX measures before being treated as final business rules.
+
+The dashboard reports project performance based on the available dataset and its recorded information.
